@@ -1,0 +1,64 @@
+<div class="modal-overlay">
+
+  <div class="modal">
+    <div class="heading"><h2>Add New User</h2>
+    <h3>Enter details of new user</h3></div>
+    
+    <form
+      [formGroup]="userForm"
+      (ngSubmit)="submit()"
+    >
+    <label>Name</label>
+      <input
+        type="text"
+        placeholder="Name"
+        formControlName="name"
+      />
+    <label >Email</label>
+      <input
+        type="email"
+        placeholder="Email"
+        formControlName="email"
+      />
+ 
+      <label>Role</label>
+      <select formControlName="role">
+
+        <option value="">
+          Select Role
+        </option>
+
+        <option value="Admin">
+          Admin
+        </option>
+
+        <option value="Editor">
+          Editor
+        </option>
+
+        <option value="Viewer">
+          Viewer
+        </option>
+
+      </select>
+<div class="buttons">
+  
+      <button
+       id="cancel"
+        type="button"
+        (click)="close.emit()"
+      >
+        Cancel
+      </button>
+  <button type="submit">
+        Add User
+      </button>
+
+</div>
+      
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,138 @@
+<div class="dashboard-container">
+
+  <div class="heading">
+
+    <h1>User Dashboard</h1>
+
+    <p>
+      Manage organizational access and permissions structures.
+    </p>
+
+  </div>
+
+  <div class="hero-card">
+
+    <div class="hero-left">
+
+      <h3>TOTAL ACTIVE USERS</h3>
+
+      <h1>{{ users.length }}</h1>
+
+      <div class="hero-buttons">
+
+        <button (click)="toggleChart()">
+          View Role Chart
+        </button>
+
+        <button (click)="toggleList()">
+          View User List
+        </button>
+
+        <button (click)="openModal()">
+          Add User
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="hero-right"
+      *ngIf="showChart"
+    >
+
+      <canvas id="roleChart"></canvas>
+
+    </div>
+
+  </div>
+
+  <div
+    class="table-section"
+    *ngIf="showList"
+  >
+    <input
+    type="text"
+    placeholder="Search users..."
+    [(ngModel)]="searchText"
+    (input)="filterUsers()"
+    class="search-input"
+  />
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Name</th>
+
+          <th>Email</th>
+
+          <th>Role</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+           <tr *ngFor="let user of paginatedUsers">
+
+          <td>{{ user.name }}</td>
+
+          <td>{{ user.email }}</td>
+
+          <td>{{ user.role }}</td>
+
+          <td>
+
+            <button
+              (click)="deleteUser(user._id!)"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+    <div class="pagination">
+
+  <button
+    (click)="currentPage = currentPage - 1"
+    [disabled]="currentPage === 1"
+  >
+    Previous
+  </button>
+
+  <span>
+    Page {{ currentPage }}
+  </span>
+
+  <button
+    (click)="currentPage = currentPage + 1"
+    [disabled]="
+      currentPage * itemsPerPage
+      >= filteredUsers.length
+    "
+  >
+    Next
+  </button>
+
+</div>
+
+  </div>
+
+</div>
+
+<app-user-form
+  *ngIf="showModal"
+  (close)="closeModal()"
+>
+</app-user-form>
